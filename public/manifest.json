@@ -1,0 +1,21 @@
+{
+  "name": "Boxie Park",
+  "short_name": "BoxiePark",
+  "description": "Game multiplayer kooperatif seru!",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#111111",
+  "theme_color": "#0088ff",
+  "icons": [
+    {
+      "src": "https://labs.phaser.io/assets/sprites/block.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://labs.phaser.io/assets/sprites/block.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

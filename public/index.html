@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Boxie Park</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <link rel="manifest" href="/manifest.json">
+    <script>
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/phaser@3.55.2/dist/phaser.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background: #111; overflow: hidden; }
+        canvas { display: block; margin: 0 auto; }
+
+        #nameOverlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.85);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            font-family: monospace;
+        }
+        #nameOverlay .box {
+            background: #1a1a1a;
+            border: 2px solid #ffdd55;
+            border-radius: 10px;
+            padding: 24px 28px;
+            text-align: center;
+            width: 260px;
+        }
+        #nameOverlay h2 { color: #ffdd55; margin: 0 0 6px; font-size: 18px; }
+        #nameOverlay p { color: #aaa; margin: 0 0 14px; font-size: 12px; }
+        #nameInput {
+            width: 100%; box-sizing: border-box; padding: 10px; font-size: 16px;
+            font-family: monospace; border-radius: 6px; border: none; text-align: center;
+            margin-bottom: 10px;
+        }
+        #nameSubmitBtn {
+            width: 100%; padding: 10px; font-size: 15px; font-weight: bold;
+            background: #ffdd55; border: none; border-radius: 6px; cursor: pointer;
+        }
+        #nameOverlayNote { color: #ff5555; font-size: 11px; margin-top: 8px; min-height: 14px; }
+    </style>
+</head>
+<body>
+    <div id="nameOverlay">
+        <div class="box">
+            <h2>SIAPA NAMA KAMU?</h2>
+            <p>Nama ini bakal nempel terus, cuma bisa diganti tiap beberapa hari.</p>
+            <input id="nameInput" maxlength="12" placeholder="Nama kamu...">
+            <button id="nameSubmitBtn">MASUK</button>
+            <div id="nameOverlayNote"></div>
+        </div>
+    </div>
+
+    <!-- Load order matters: socket -> nameGate -> scenes -> main.js -->
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/js/network.js"></script>
+    <script src="/js/nameGate.js"></script>
+    <script src="/js/mainMenuScene.js"></script>
+    <script src="/js/lobbyScene.js"></script>
+    <script src="/js/levelSelectScene.js"></script>
+    <script src="/js/gameScene.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
